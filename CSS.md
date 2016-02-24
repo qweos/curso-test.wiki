@@ -121,17 +121,17 @@ Un elemento o etiqueta, llegando incluso a poder definir varios estilos diferent
 
 Por ejemplo:
 
-´´´css
+```css
 <h2 style="color: red;">
 	Encabezado
 </h2>
-´´´
+```
 
 ### 1.4.2 Definiéndolas en el encabezado (`<head>`) del documento _HTML_
 
 Por ejemplo:
 
-´´´css
+```css
 <head>
 	...
 	<style>
@@ -139,13 +139,13 @@ Por ejemplo:
 	</style>
 	...
 </head>
-´´´
+```
 
 ### 1.4.3 Importándolas de forma externa en el encabezado (`<head>`) del documento _HTML_
 
 Por ejemplo:
 
-´´´css
+```css
 <head>
 	...
 	<style>
@@ -153,20 +153,20 @@ Por ejemplo:
 	</style>
 	...
 </head>
-´´´
+```
 
 
 ### 1.4.4 Enlazándolas de forma externa en el encabezado del documento.
 
 Por ejemplo:
 
-´´´css
+```css
 <head>
 	...
 	<link rel="stylesheet" href="reset.css">
 	...
 </head>
-´´´
+```
 
 # 2. Selectores
 
@@ -186,17 +186,17 @@ Si el selector universal no es el único componente, el asterisco puede omitirse
 
 Algunos ejemplos:
 
-´´´css
+```css
 /* {...}
-´´´
+```
 
-´´´css
+```css
 /*.estilo {...}
-´´´
+```
 
-´´´css
+```css
 .estilo * {...}
-´´´
+```
 
 ## 2.2 Selectores de etiquetas
 
