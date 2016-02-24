@@ -16,93 +16,67 @@ Hojas de estilo con súper-vitaminas usando SCSS
 
 # 1. _CSS_ (_Cascading Style Sheets_)
 
-REV
+Las **Hojas de estilo en cascada** (_CSS: Cascading Style Sheets_) conforman un lenguaje de estilo, que se puede utilizar conjuntamente con _HTML_, para definir la presentación de los documentos web de forma bastante precisa.
 
-Originalmente, HTML no fue pensado para definir la presentación.
+Originalmente, _HTML_ no fue pensado para definir la apariencia y ha estado bastante limitado a la hora de aplicarle forma y estilo a sus elementos. Esto es así porque fue concebido para unos usos distintos a los actuales, ahora mucho más amplios y exigentes.
 
-CSS se materializa mediante una “cascada” que sigue múltiples reglas de estilo.
+A diferencia de la maquetación sobre soporte papel, donde el control sobre la forma y aspecto es prácticamente total, antes de la aparición de _CSS_ los diseñadores se encontraban grandes dificultades a la hora de controlar el estilo de los documentos web. 
 
-REV
+Entre las prácticas habituales de la época encontrábamos la utilización de tablas para controlar la disposición (_layout_) de los elementos. La complejidad de las tablas aumentaba con la del diseño, por lo que el mantenimiento y los tiempos de carga de las páginas se veía seriamente afectado. Otras técnicas se valían de imágenes (_GIF_) transparentes para ajustar los espacios o del uso de diversos elementos _HTML_ simplemente por cómo eran representados por el navegador, en lugar de por su valor semántico. 
 
-CSS es un lenguaje de estilo que se puede utilizar conjuntamente con HTML para definir, de forma bastante precisa, la presentación visual de nuestros documentos Web.
+Estos “trucos sucios” solían provocar inconsistencias y comportamientos inesperados en los navegadores porque, en definitiva, intentaban forzar la precisión de los diseños en un medio que originariamente no estaba preparado para tal propósito.
 
-HTML siempre ha estado limitado a la hora de aplicarle forma y estilo a un documento. Esto es así porque fue concebido para unos usos distintos a los actuales, ahora mucho más amplios y exigentes.
 
-Antes de la aparición de las Hojas de estilo en cascada (CSS: Cascading Style Sheets), los diseñadores tenían que conformarse con sacar el máximo provecho a la presentación usando los elementos HTML, diseñados únicamente para la estructura, olvidando, en la mayoría de los casos, su función original. Se utilizaban (y, lamentablemente, aun se utilizan) técnicas tales como la utilización de tablas para la maquetación de la interfaz de usuario (GUI), imágenes (GIF) transparentes para ajustar los elementos, utilización de etiquetas que no pertenecían a la definición estándar, etc.
+## 2. ¿Y cómo surgió _CSS_?
 
-Estos “trucos”, en muchos casos, provocaban comportamientos inesperados en los navegadores y, aun utilizándolos, los diseñadores fracasaban en su intento por la dificultad con la que se encontraban a la hora de maquetar las páginas, ya que muchos de ellos venían maquetando páginas sobre soporte papel, donde el control sobre la forma del documento es total.
+_CSS_ no apareció hasta 1996, cinco años después del nacimiento del _WWW_. En un principio, los lenguajes de estilo _HTML_ eran internos, es decir, eran utilizados por el navegador y no estaban disponibles para el autor del documento. Pronto resultó evidente que el control de la presentación debía estar, de alguna manera, separado de las reglas de interpretación internas del navegador y disponible para el autor web. En 1994, [Håkon Wium Lie](https://en.wikipedia.org/wiki/H%C3%A5kon_Wium_Lie) publicó el primer borrador de _Cascading HTML StyleSheets_, las Hojas de estilo en cascada en _HTML_.
 
-REV: Quién
+Håkon imaginó que el lenguaje de estilo debía combinar las preferencias del creador y del usuario del documento web. Su propuesta se materializaba mediante una “cascada” que seguía múltiples reglas de estilo y un sistema bien definido que determinaba la importancia de cada regla si existía algún conflicto entre ellas. _CSS_ emergió rápidamente como un estándar para el diseño web.
 
-CSS no apareció hasta 1996, cinco años después del nacimiento del WWW. En un principio, los lenguajes de estilo HTML eran internos, utilizados por el navegador y no disponibles para el autor del documento. Pronto resultó evidente que el control de la presentación debía estar, de alguna manera, separado de las reglas de interpretación internas del navegador y disponible para el autor Web. En 1994, Håkon Wium Lie publicó el primer borrador de Cascading HTML StyleSheets, las Hojas de estilo en cascada en HTML.
-
-Håkon imaginó que el lenguaje de estilo debía combinar, de alguna manera, las preferencias del autor y del usuario. Su propuesta se materializaba mediante una “cascada” que seguía múltiples reglas de estilo y un sistema bien definido que determinaba la importancia de cada regla si existía algún conflicto entre ellas.
-
-CSS emergió rápidamente como un estándar para el diseño Web, en parte, como reacción ante el uso excesivo de complejas tablas, cuyo mantenimiento y carga eran nefastos, que intentaban forzar la precisión de los diseños en un medio que originariamente no estaba preparado para tal propósito.
-
-El World Wide Web Consortium (W3C) publicó la primera recomendación CSS (CSS 1) el 17 de diciembre de 1996. El 12 de mayo de 1998 creó la especificación CSS 2 que mejoraba, corregía y ampliaba a la primera edición, ésta también fue revisada el 25 de febrero de 2004 dando lugar a la especificación CSS 2.1. En el momento de escribir estas líneas, CSS 3 está en desarrollo.
-
-Internet Explorer 3 fue el primer navegador que implementó CSS en agosto de 1996, antes incluso de que CSS fuera una recomendación oficial. Netscape le siguió, y desde entonces, casi todos los navegadores, en mayor o menor medida, han dado soporte a esta tecnología.
+Internet Explorer 3 fue el primer navegador que implementó _CSS_ en agosto de 1996, antes incluso de que _CSS_ fuera una recomendación oficial. Netscape le siguió, y desde entonces, casi todos los navegadores, en mayor o menor medida, han dado soporte a esta tecnología.
 
 ## 1.1 ¿Por qué usar CSS? Separar estructura y presentación: todo son ventajas
 
-La separación completa entre el contenido (estructura) y presentación (estilo o apariencia) tiene las ventajas inherentes de obtener un código más limpio y de menos peso. Supone una situación ideal que permite, por una parte, a los escritores y expertos en documentación y contenidos crear la información sin perder el tiempo en su forma visual y, por otra, a los diseñadores y desarrolladores definir cómo se va a mostrar, y comportar, esa información.
+La separación completa entre el contenido (estructura) y presentación (estilo o apariencia) tiene las ventajas inherentes de obtener un código más limpio y de menos peso. Supone una situación ideal que permite:
 
-En general, usar CSS tiene como resultados:
+* A los escritores y expertos en documentación y contenidos crear la información sin perder el tiempo en su forma visual.
 
-* Una mayor productividad, disminuyendo el trabajo de producción y mantenimiento.
+* A los diseñadores y desarrolladores definir cómo se va a mostrar, y comportar, esa información.
 
-* Aumenta la accesibilidad del documento, al contar con un buen código estructural separado de la presentación visual y del comportamiento: nuestras páginas son accesibles y entendidas por una mayor audiencia (personas, dispositivos, plataformas).
+En general, usar _CSS_ tiene como resultados:
 
-* Reducen la cantidad de código necesario, mejorando el tiempo de respuesta y la velocidad de presentación de la página.
+* Una **mayor productividad**, disminuyendo el trabajo de producción y mantenimiento.
+
+* **Aumenta la accesibilidad** del documento, al contar con un buen código estructural separado de la presentación visual y del comportamiento: nuestras páginas son más accesibles y entendidas por una mayor audiencia (personas, dispositivos, plataformas).
+
+* **Reducen la cantidad de código** necesario, mejorando el tiempo de respuesta y la velocidad de carga de la página.
 
 ## 1.2 El estándar _CSS_
 
-REV
+El _World Wide Web Consortium_ (W3C) publicó la primera recomendación _CSS_ (CSS 1) el 17 de diciembre de 1996. El 12 de mayo de 1998 creó la especificación _CSS 2_ que mejoraba, corregía y ampliaba a la primera edición, ésta también fue revisada el 25 de febrero de 2004 dando lugar a la especificación _CSS 2.1_. 
 
-Ref. doc oficial
+A medida que el estándar _CSS 2_ se hacía más extenso y versátil, también era más difícil de manejar, por lo que el _W3C_ decidió dividir la versión actual, **_CSS 3_**, en diferentes módulos que llevan su propio ritmo de desarrollo hasta que lleguen al estado de _Recommendation (REC)_.
 
-REV
+* La [**referencia oficial de todos los módulos CSS**](https://www.w3.org/TR/#tr_CSS) se encuentra en el W3C.
 
-The powers that be have decided to split CSS3 into multiple ‘modules’, as the monolithic CSS2 would have become far too unwieldy when expanded to the degree that CSS3 has been. Splitting CSS into modules also allows the W3C to bring those modules up to Recommendation level at different rates.
-
-https://www.w3.org/TR/#tr_CSS
 
 ## 1.3 Anatomía una regla de estilo
 
-Una regla de estilo: selector, propiedad y valor (declaración)
+![Anatomía de una regla de estilos CSS](http://qweos.net/docs/cursos/frontend_2016/anatomia_css.png)
 
-REV
+Una hoja de estilo está formada por una o varias **reglas** que controlan cómo deben representarse los elementos seleccionados.
 
-http://nimbupani.com/css-vocabulary.html
+Cada regla tiene dos partes:
 
-CSS Vocabulary
+1. Un **selector** que define el elemento, o elementos, _HTML_ a los que se les aplica la regla de estilo.
 
-    Property: The style that you are applying to a selector, e.g. border.
-    Value: The value that the property can have, e.g. 1px.
-    Keyword: A word that is defined within the CSS specs and hence must never appear within quotes when used. E.g. red, solid, dotted.
+1. Un **bloque de declaración**, definido entre llaves `{` y `}`. 
 
-    Length Units:Values can be declared in units (e.g., 1px, 2%). This summarizes major units you should be concerned with.
-    Functional Notation: Any value that is specified as a function (an identifier followed by ()). Mainly used to denote colors, URIs, attributes, and transforms: e.g. rgba(0, 0, 0, 0.5), url('im.png'), attr('href'), scale(20). Here are some more details on functional notation.
+La declaración, además, contiene una colección de uno o más conjuntos de **propiedad** y **valor** separados por dos puntos (`:`). 
 
-    Declaration: The set of property names and values like so:
+Cada declaración se termina seguida de un punto y coma (`;`), con la excepción del último conjunto, en el que es opcional añadirlo. Sin embargo, en este manual siempre utilizaremos punto y coma al finalizar cada pareja de propiedad/valor, entendiendo que es un buen hábito para evitar la confusión de cuándo ponerlo y cuándo no.
 
-    background: red;
-
-    Declaration Block: A set of declarations within {}, e.g.
-
-    {
-    clear: both;
-    color: sky; 
-    }
-
-    Rule or Rule Set: Selector(s) followed by a declaration block. E.g.
-
-    #lovelyweather {
-    clear: both;
-    color: skyblue;
-    }  
-
+Las **propiedades** son estilos que queremos aplicar al selector, por ejemplo: `color`, `border`, etc. Las propiedades se acompañan con los **valores** exactos que se quieren establecer, por ejemplo: `red`, `1px`, etc.
 
 
 ## 1.4 ¿Dónde aplicar _CSS_?
@@ -121,7 +95,7 @@ Un elemento o etiqueta, llegando incluso a poder definir varios estilos diferent
 
 Por ejemplo:
 
-```
+```css
 <h2 style="color: red;">
 	Encabezado
 </h2>
@@ -131,7 +105,7 @@ Por ejemplo:
 
 Por ejemplo:
 
-```
+```css
 <head>
 	...
 	<style>
@@ -145,7 +119,7 @@ Por ejemplo:
 
 Por ejemplo:
 
-```
+```css
 <head>
 	...
 	<style>
@@ -160,7 +134,7 @@ Por ejemplo:
 
 Por ejemplo:
 
-```
+```css
 <head>
 	...
 	<link rel="stylesheet" href="reset.css">
@@ -186,15 +160,15 @@ Si el selector universal no es el único componente, el asterisco puede omitirse
 
 Algunos ejemplos:
 
-```
+```css
 /* {...}
 ```
 
-```
+```css
 /*.estilo {...}
 ```
 
-```
+```css
 .estilo * {...}
 ```
 
