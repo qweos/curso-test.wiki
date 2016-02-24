@@ -121,7 +121,7 @@ Un elemento o etiqueta, llegando incluso a poder definir varios estilos diferent
 
 Por ejemplo:
 
-```css
+```
 <h2 style="color: red;">
 	Encabezado
 </h2>
@@ -131,7 +131,7 @@ Por ejemplo:
 
 Por ejemplo:
 
-```css
+```
 <head>
 	...
 	<style>
@@ -145,7 +145,7 @@ Por ejemplo:
 
 Por ejemplo:
 
-```css
+```
 <head>
 	...
 	<style>
@@ -160,7 +160,7 @@ Por ejemplo:
 
 Por ejemplo:
 
-```css
+```
 <head>
 	...
 	<link rel="stylesheet" href="reset.css">
@@ -186,15 +186,15 @@ Si el selector universal no es el único componente, el asterisco puede omitirse
 
 Algunos ejemplos:
 
-```css
+```
 /* {...}
 ```
 
-```css
+```
 /*.estilo {...}
 ```
 
-```css
+```
 .estilo * {...}
 ```
 
