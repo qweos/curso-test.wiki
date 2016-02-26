@@ -1,17 +1,42 @@
+# Hojas de estilo en Cascada
+
+En esta unidad:
+
+* 1. _CSS_ (_Cascading Style Sheets_)
+* 2. ¿Y cómo surgió _CSS_? Un poco de historia
+* 3. ¿Por qué usar CSS? Separar estructura y presentación: todo son ventajas
+* 4. El estándar _CSS_
+	* 4.1 Anatomía de una regla de estilo
+	* 4.2 ¿Dónde se puede aplicar _CSS_?
+		* 4.2.1 En un elemento _HTML_ (_inline CSS_)
+		* 4.2.2 En una página _HTML_ concreta (_embedded CSS_)
+		* 4.2.3 En un sitio web completo (_external CSS_)
+* 5. Fundamentos de _CSS_
+	* 5.1 Herencia (_Inheritance_)
+	* 5.2 Cascada (_Cascade_)
+	* 5.3 Modelo de caja (_Box model_)
+* 6. Selectores
+	* 6.1 Selector universal
+	* 6.2 Selectores comunes
+	* 6.3 Selectores de clase
+	* 6.3 Selectores de clase múltiples
+…
+* 7. CSS también es bello
+
+
 # 1. _CSS_ (_Cascading Style Sheets_)
 
-Las **Hojas de estilo en cascada** (_CSS: Cascading Style Sheets_) conforman un lenguaje de estilo, que se puede utilizar conjuntamente con _HTML_, para definir la presentación de los documentos web de forma bastante precisa.
+Las **Hojas de estilo en cascada** (_CSS: Cascading Style Sheets_) conforman un lenguaje de estilo para definir, de forma bastante precisa, la presentación de los documentos web.
 
 Originalmente, _HTML_ no fue pensado para definir la apariencia y ha estado bastante limitado a la hora de aplicarle forma y estilo a sus elementos. Esto es así porque fue concebido para unos usos distintos a los actuales, ahora mucho más amplios y exigentes.
+
+## 2. ¿Y cómo surgió _CSS_? Un poco de historia
 
 A diferencia de la maquetación sobre soporte papel, donde el control sobre la forma y aspecto es prácticamente total, antes de la aparición de _CSS_ los diseñadores se encontraban grandes dificultades a la hora de controlar el estilo de los documentos web. 
 
 Entre las prácticas habituales de la época encontrábamos la utilización de tablas para controlar la disposición (_layout_) de los elementos. La complejidad de las tablas aumentaba con la del diseño, por lo que el mantenimiento y los tiempos de carga de las páginas se veía seriamente afectado. Otras técnicas se valían de imágenes (_GIF_) transparentes para ajustar los espacios o del uso de diversos elementos _HTML_ simplemente por cómo eran representados por el navegador, en lugar de por su valor semántico. 
 
 Estos “trucos sucios” solían provocar inconsistencias y comportamientos inesperados en los navegadores porque, en definitiva, intentaban forzar la precisión de los diseños en un medio que originariamente no estaba preparado para tal propósito.
-
-
-## 2. ¿Y cómo surgió _CSS_? Un poco de historia
 
 _CSS_ no apareció hasta 1996, cinco años después del nacimiento del _WWW_. En un principio, los lenguajes de estilo _HTML_ eran internos, es decir, eran utilizados por el navegador y no estaban disponibles para el autor del documento. Pronto resultó evidente que el control de la presentación debía estar, de alguna manera, separado de las reglas de interpretación internas del navegador y disponible para el autor web. En 1994, [Håkon Wium Lie](https://en.wikipedia.org/wiki/H%C3%A5kon_Wium_Lie) publicó el primer borrador de _Cascading HTML StyleSheets_, las Hojas de estilo en cascada en _HTML_.
 
@@ -31,11 +56,11 @@ En general, usar _CSS_ tiene como resultados:
 
 * Una **mayor productividad**, disminuyendo el trabajo de producción y mantenimiento.
 
-* **Aumenta la accesibilidad** del documento, al contar con un buen código estructural separado de la presentación visual y del comportamiento: nuestras páginas son más accesibles y entendidas por una mayor audiencia (personas, dispositivos, plataformas).
+* **Aumenta la accesibilidad** del documento, al contar con un buen código estructural (_HTML_) separado de la presentación (_CSS_) y del comportamiento (_JavaScript_), nuestras páginas son más accesibles y entendidas por una mayor audiencia (personas, dispositivos y plataformas).
 
 * **Reducen la cantidad de código** necesario, mejorando el tiempo de respuesta y la velocidad de carga de la página.
 
-## 4 El estándar _CSS_
+## 4. El estándar _CSS_
 
 El _World Wide Web Consortium_ (W3C) publicó la primera recomendación _CSS_ (CSS 1) el 17 de diciembre de 1996. El 12 de mayo de 1998 creó la especificación _CSS 2_ que mejoraba, corregía y ampliaba a la primera edición, ésta también fue revisada el 25 de febrero de 2004 dando lugar a la especificación _CSS 2.1_. 
 
@@ -44,7 +69,7 @@ A medida que el estándar _CSS 2_ se hacía más extenso y versátil, también e
 * La [**referencia oficial de todos los módulos CSS**](https://www.w3.org/TR/#tr_CSS) se encuentra en el W3C.
 
 
-## 4.1 Anatomía una regla de estilo
+## 4.1 Anatomía de una regla de estilo
 
 ![Anatomía de una regla de estilos CSS](http://qweos.net/docs/cursos/frontend_2016/anatomia_css.png)
 
@@ -69,6 +94,8 @@ Las **propiedades** son estilos que queremos aplicar al selector, por ejemplo: `
 
 El estilo puede aplicarse dentro de una etiqueta o elemento _HTML_ concreto. Se denomina **en línea** puesto que se coloca en la misma línea del código al que se quiere aplicar el estilo. Para ello se utiliza el **atributo `style`** junto a la declaración de estilos.
 
+Este método es poco recomendable, ensucia el código puesto que mezcla estilos y contenido.
+
 Por ejemplo:
 
 ```css
@@ -77,9 +104,8 @@ Por ejemplo:
 
 ### 4.2.2 En una página _HTML_ concreta (_embedded CSS_)
 
-El estilo también puede ser definido dentro del encabezado `<head>` del documento _HTML_ y valiéndonos de la etiqueta `<style>`.
+El estilo también puede ser definido dentro del encabezado `<head>` del documento _HTML_, valiéndonos de la etiqueta `<style>`:
 
-Por ejemplo:
 
 ```css
 <head>
@@ -91,19 +117,22 @@ Por ejemplo:
 </head>
 ```
 
+Aunque esta técnica permite un código algo más “limpio”, ya que agrupa a todas las reglas de estilo en el encabezado del documento web, sigue forzando a que estilos y contenidos estén combinados en el mismo código _HTML_.
+
+
 ### 4.2.3 En un sitio web completo (_external CSS_)
 
-Enlazando un archivo .css externo que contiene todas las reglas de estilo. Esta forma es la recomendada y **la única que separa completamente los estilos de la estructura** de los documentos web, lo que nos ofrece varias ventajas:
+Enlazando un archivo _.css_ externo que contiene todas las reglas de estilo. Esta forma es la recomendada y **la única que separa completamente los estilos (_CSS_) de la estructura (_HTML_)** de los documentos web. Como mencionábamos al principio, esto nos ofrece varias ventajas:
 
-* Si se realiza alguna modificación en el archivo _CSS_, automáticamente se produce el cambio de estilos en todos los documentos _HTML_ asociados.
+* Permite la reutilización de las reglas de estilos para varios documentos _HTML_. Si se realiza alguna modificación en el archivo _CSS_, automáticamente se produce el cambio de estilos en todos los documentos _HTML_ asociados.
 
-* Tenemos un único punto de declaración de estilos, mejorando de esta forma el mantenimiento y modificación de las _CSS_.
+* Tenemos un único lugar para declarar estilos, mejorando de esta forma el mantenimiento y modificación de las _CSS_.
 
 * Acelera la carga de las páginas al eliminar las partes de código referentes a los estilos que antes estaban dentro de los documentos _HTML_. Además, el archivo _CSS_ externo no necesita ser descargado por el navegador cada vez que se carga una nueva página _HTML_ que enlaza con él, por lo que se aumenta el rendimiento.
 
 Existen dos formas de enlazar los archivos .css externos:
 
-1. Incluyendo la etiqueta `<link>` dentro del encabezado `<head>` del documento _HTML_. Por ejemplo:
+1) Incluyendo la etiqueta `<link>` dentro del encabezado `<head>` del documento _HTML_. Por ejemplo:
 
 ```css
 <head>
@@ -113,7 +142,7 @@ Existen dos formas de enlazar los archivos .css externos:
 </head>
 ```
 
-1. Usando `@import` dentro del encabezado `<head>` del documento _HTML_. Por ejemplo:
+2) Usando la regla [`@import`](https://www.w3.org/TR/css-cascade-3/#at-import). Por ejemplo:
 
 ```css
 <head>
@@ -124,3 +153,262 @@ Existen dos formas de enlazar los archivos .css externos:
 	...
 </head>
 ```
+
+## 5. Fundamentos de _CSS_
+
+Existen tres conceptos fundamentales en _CSS_, es decir, los pilares que permiten que las cosas funcionen son:
+
+1. La **herencia** de estilo.
+1. La **cascada** de las hojas de estilo.
+1. El **modelo de caja**.
+
+Es bastante probable que un elemento tenga asociado más de un estilo. La **herencia** y la **cascada** establecen las normas sobre cómo se deben aplicar los estilos sin que existan conflictos entre los elementos.
+
+### 5.1 Herencia (_Inheritance_)
+
+La herencia funciona del mismo modo que en _HTML_. Existen elementos “padres” que contienen a otros elementos “hijos”, descendientes del primero.
+
+Un “padre” puede varios “hijos”, pero un “hijo” solo puede tener un único “padre”.
+
+Algunos valores de estilo son heredados por los hijos de un elemento en la estructura del documento. Cada propiedad define si se hereda o no. También es posible forzar la herencia a través del valor `inherit`.
+
+Por ejemplo:
+
+Supongamos que hay un elemento `h1` con un elemento enfatizado (`em`) dentro:
+
+```html
+<h1>El título es <em>importante</em></h1>
+```
+
+Si no se ha asignado ningún color al elemento `<em>`, la palabra "importante" heredará el color del elemento padre. Por ejemplo, si `h1` tiene un color azul, el elemento `<em>` será también azul.
+
+Si queremos evitar que un elemento hijo adquiera los estilos heredados del elemento padre que lo contiene, la solución pasa por definir una **regla de estilo más específica** para el elemento hijo:
+
+```css
+body { font-family: Times; }
+p { font-family: Arial; }
+```
+
+En el ejemplo anterior la familia tipográfica determinada para todo el documento es una Times, por defecto, `<p>` heredará este estilo. Para evitarlo, podemos crear una regla específica para dicho elemento.
+
+* _Screencast_: [HTML y CSS Esencial - Herencia](https://www.youtube.com/watch?v=7UD0VniqJX0)
+
+
+Antes de continuar, deberías entender la **especificidad** en _CSS_:
+
+* _Screencast_: [HTML y CSS Esencial - Especificidad](https://www.youtube.com/watch?v=nBzVvBxTQPU)
+* [Specificity, en SitePoint](http://www.sitepoint.com/web-foundations/specificity/)
+* [Specificity, en HTML Dog](http://www.htmldog.com/guides/css/intermediate/specificity/)
+* [CSS Specificity: Things You Should Know](https://www.smashingmagazine.com/2007/07/css-specificity-things-you-should-know/)
+
+
+### 5.2 Cascada (_Cascade_)
+
+Las hojas de estilo pueden tener tres orígenes diferentes: el **autor**, el **usuario** y la **aplicación** del usuario:
+
+* **Autor**: el diseñador, o autor, de las páginas puede definir sus estilos, y como hemos visto, incluirlos en el propio documento _HTML_ o enlazarlos con archivos externos.
+
+* **Usuario**: el usuario también puede declarar estilos para un documento concreto.
+
+* **Aplicaciones de usuario**: las aplicaciones de usuario, como los navegadores, aplican una hoja de estilo predeterminada. De esta forma, cualquier propiedad que no sea modificada por el autor o el usuario, mantendrá el estilo por defecto de la aplicación de usuario. Por ejemplo, el elemento `<em>` se representa usando una fuente itálica por este motivo. 
+
+Las hojas de estilo con estos tres orígenes se superpondrán en su acción e interactuarán de acuerdo a un concepto denominado **cascada**. 
+
+La **cascada _CSS_**, asigna un “peso” determinado a cada regla de estilo. Cuando varias reglas de orígenes diferentes se aplican, la de mayor importancia toma preferencia para evitar conflictos entre ellas.
+
+De forma predefinida, las reglas de estilo siguen este orden básico, de mayor a menor importancia:
+
+1. Las creadas por el autor.
+1. Las definidas por el usuario.
+1. Las incluidas por la aplicación.
+
+Las hojas de estilo importadas (externas) también forman la cascada y su “importancia” depende del orden en las que han sido vinculadas.
+
+Sin embargo, existe una forma de saltarse la cascada utilizando la regla **`!important`**.
+
+Más:
+
+* [Documentación oficial _W3C_ - Cascading](https://www.w3.org/TR/css-cascade-3/#cascading)
+* [The Cascade](http://www.sitepoint.com/web-foundations/cascade/)
+
+#### Normalización
+
+Los estilos que aplican de forma predeterminada los navegadores presentan variaciones, por lo que algunos elementos _HTML_ se pueden mostrar de forma diferente dependiendo del navegador en el que se visualicen. Para evitar esto, existen algunas [reglas de estilo que intentan “igualar” esas inconsistencias](https://es.wikipedia.org/wiki/Reset_CSS), entre las más populares:
+
+* [Normalize.css](http://necolas.github.io/normalize.css/)
+* [Reset CSS](http://meyerweb.com/eric/tools/css/reset/)
+
+
+### 5.3 Modelo de caja (_Box model_)
+
+El modelo de caja es una herramienta visual de presentación que posee _CSS_.
+
+El _Box model_ define que **cualquier elemento de un documento HTML es una caja rectangular** imaginaria. Estas cajas tienen una serie de propiedades que pueden ser controladas con las hojas de estilo. Las propiedades son: 
+
+* El **relleno** (`padding`)
+* El **borde** (`border`)
+* El **margen** (`margin`)
+
+El siguiente diagrama ilustra las cuatro áreas de la caja genérica de CSS: contenido, `padding`, `border` y `margin` alrededor de un contenido.
+
+![Box Model CSS visto en perspectiva](http://qweos.net/docs/cursos/frontend_2016/3d-box-model.png)
+
+_(CC)[Jon Hicks](http://www.hicksdesign.co.uk/boxmodel/)_
+
+#### Algunos detalles importantes
+
+Siempre que las cajas se dispongan verticalmente en el flujo normal del documento, los márgenes superior e inferior se superponen (según el _W3C_: “entran el colisión”). Por tanto, la distancia entre los bordes no es la suma de ambos márgenes, sino solo el tamaño del margen mayor.
+
+Los márgenes que se “tocan” en los lados izquierdo y derecho no entran en colisión. En este caso, tal y como era de esperar, la distancia entre bordes es la sumatoria de los márgenes adyacentes.
+
+#### Box sizing: ¿sumas o restas?
+
+Tradicionalmente, la interpretación del tamaño del rectángulo definido por el _Box model_ ha seguido un diseño aditivo, es decir, es la **suma** del tamaño del contenido, su `padding` y `border`. Este cálculo era poco intuitivo porque obligaba a conocer los valores de relleno y borde para obtener el tamaño final del elemento. 
+
+Con la especificación _CSS 3_, el _W3C_ introdujo la propiedad `box-sizing` que permite al autor elegir de qué forma se calcula el tamaño de la caja, es decir, sumando o restando los valores de `padding` y `border`.
+
+De esta forma, aplicando la regla de estilo `box-sizing: border-box;` se mantiene el tamaño a pesar de que se añada un relleno o borde.
+
+![Ejemplos de Box-sizing con CSS](http://qweos.net/docs/cursos/frontend_2016/box-sizing.png)
+  
+_© css-tricks.com_
+
+Más sobre _Box Sizing_:
+
+* [Box Sizing - CSS-Tricks Almanac](https://css-tricks.com/almanac/properties/b/box-sizing/)
+* [Box-Sizing: The Secret to Simple CSS Layouts](http://blog.teamtreehouse.com/box-sizing-secret-simple-css-layouts)
+
+
+Más sobre el Modelo de caja:
+
+* _Screencast_: [HTML y CSS Esencial - El modelo de caja (box-model)](https://www.youtube.com/watch?v=CLbucbxTn54)
+* [Make better Web pages by understanding the CSS box model](http://www.techrepublic.com/article/make-better-web-pages-by-understanding-the-css-box-model/)
+* [Understanding the box model by building a navigation bar](https://www.chenhuijing.com/blog/that-navigation-bar-design/)
+* [The CSS Box Model](https://css-tricks.com/the-css-box-model/)
+
+
+REV
+
+### 5.4 Alto y ancho
+### 5.5 Margen
+### 5.6 Relleno
+### 5.7 Borde
+
+REV
+
+# 6. _CSS_ también es bello: sangrado y comentarios
+
+Sangrado y /* comentarios */
+
+REV
+
+# 7. Selectores
+
+## 7.1 Selector universal
+
+REV
+
+El selector universal, escrito con el carácter comodín asterisco, se corresponde con cualquier tipo de elemento al que se le puede aplicar una regla de estilo.
+
+Normalmente, su uso es innecesario y puede evitarse.
+
+REV
+
+Existe un selector universal, escrito con el carácter comodín asterisco "*", y se corresponde con cualquier tipo de elemento al que se le puede aplicar una regla de estilo.
+
+Si el selector universal no es el único componente, el asterisco puede omitirse.
+
+Algunos ejemplos:
+
+```css
+/* {...}
+```
+
+```css
+/*.estilo {...}
+```
+
+```css
+.estilo * {...}
+```
+
+## 7.2 Selectores de etiquetas
+
+Aplican estilo sobre elementos HTML
+
+## 7.X Más selectores
+
+Selectores:
+* Selectores pro: https://www.sitepoint.com/premium/courses/css-selectors-targeting-html-like-a-pro-2876
+* http://learn.shayhowe.com/advanced-html-css/complex-selectors/
+* Selectores interactivo: http://benhowdle.im/cssselectors/
+
+# 8. Prefijos propietarios
+
+* [What are the Vendor Prefixes?](https://davidwalsh.name/vendor-prefixes)
+
+# 9. Propiedades _CSS_
+
+libros recomendados
+
+# 10 Prueba, valida y vuelve a probar
+## 10.1 Validación
+## 10.2 Compatibilidad
+
+# 11. Si quieres seguir aprendiendo...
+## 11.1 Bibliografía básica sobre _CSS3_
+## 11.2 Formación online
+
+
+
+
+***
+
+REV
+
+Animaciones/transformaciones:
+* 3d transforms: http://rupl.github.io/unfold/
+* https://codyhouse.co/course/mastering-css-transitions-transformations-animations/
+
+* http://www.sitepoint.com/12-little-known-css-facts/
+
+* http://mdo.github.io/code-guide/
+* http://cssguidelin.es/
+* http://enjoycss.com/
+* http://adamschwartz.co/magic-of-css/
+* quiz CSS: http://davidshariff.com/quiz/
+* Viejuno: http://css3generator.com/
+* http://www.css3.info/
+
+http://www.thedotpost.com/2015/12/rachel-andrew-the-new-css-layout
+
+* [Flexbox playground (codepen)](http://codepen.io/enxaneta/full/adLPwv/)
+
+***
+
+* libro: [CSS3 for Web Designers (Second Edition), de Dan Cederholm](https://abookapart.com/products/css3-for-web-designers)
+* libro: [Sass for Web Designers, de Dan Cederholm](https://abookapart.com/products/sass-for-web-designers)
+* libro: [HTML5 & CSS3 for the Real World, de Alexis Goldstein, Louis Lazaris y Estelle Weyl](http://www.sitepoint.com/store/html5-css3-for-the-real-world/)
+* libro: [Sass & Compass For Designers, de Ben Frain](http://sassandcompass.com/)
+
+* _Screencast_: [Aprende HTML y CSS esencial, por Juan Andrés Núñez](https://www.youtube.com/playlist?list=PLM-Y_YQmMEqCae2LNXpk7S6zCjiZQ3252)
+
+* _Screencast_: [Introduction to Sass](https://www.youtube.com/watch?v=aTaaohyPtnY)
+
+curso responsive:
+https://www.udacity.com/courses/ud893
+
+Tablas responsive
+http://gergeo.se/RWD-Table-Patterns/
+http://elvery.net/demo/responsive-tables/
+
+***
+© MMXVI José R. Quevedo y Carlos Hernández
+
+![Licencia Creative Commons](https://i.creativecommons.org/l/by-nc-nd/3.0/88x31.png)
+
+Esta obra está bajo una [licencia Creative Commons](http://creativecommons.org/licenses/by-nc-nd/3.0/) (Reconocimiento-NoComercial-SinObraDerivada 3.0 Unported). No está permitido publicar total o parcialmente este documento sin el consentimiento previo y por escrito de los autores, excepto en citas de pequeños fragmentos entrecomillados indicando la fuente y autoría.
+
+***
+
+![Sellos de calidad del curso](http://qweos.net/docs/cursos/frontend_2016/calidad.png)
