@@ -287,45 +287,38 @@ Más sobre el Modelo de caja:
 * [The CSS Box Model](https://css-tricks.com/the-css-box-model/)
 
 
-REV
-
-### 5.4 Alto y ancho
-### 5.5 Margen
-### 5.6 Relleno
-### 5.7 Borde
-
-REV
-
 # 6. _CSS_ también es bello: sangrado y comentarios
 
-Sangrado y /* comentarios */
+![Ejemplos de comentarios en el código CSS](http://qweos.net/docs/cursos/frontend_2016/css_bello.png)
 
-REV
+Al igual que _HTML_, el código _CSS_ también debe ser bello, es decir, elegante en su sintaxis, fácil de entender, sencillo de mantener y rápido en cargar. Debe ser compatible con los estándares web y sin elementos superfluos e innecesarios que dificulten la accesibilidad o la la experiencia de uso.
+
+## 6.1 Sangrado
+
+El sangrado (_indentation_) de los elementos en el código _CSS_ ayuda a entender la agrupación de las diferentes reglas de estilo y facilita la localización rápida de errores.
+
+## 6.2 Comentarios: `/* … */`
+
+A medida que aumentamos la complejidad de las reglas de estilo, el código puede convertirse en algo casi ilegible, para ello _CSS_ también cuenta con la posibilidad de insertar comentarios que ayuden a las personas que desarrollan y mantienen el código.
+
+Los comentarios _CSS_ comienzan con la etiqueta `/*` y se cierran con esta otra `*/`. Entre ellas podemos insertar cualquier texto o aclaración, el mismo no se mostrará en el navegador tan solo se verá en el código _CSS_.
 
 # 7. Selectores
 
 ## 7.1 Selector universal
 
-REV
+Existe un selector universal, escrito con el carácter comodín asterisco `*`, y se corresponde con **cualquier tipo de elemento** al que se le puede aplicar una regla de estilo.
 
-El selector universal, escrito con el carácter comodín asterisco, se corresponde con cualquier tipo de elemento al que se le puede aplicar una regla de estilo.
-
-Normalmente, su uso es innecesario y puede evitarse.
-
-REV
-
-Existe un selector universal, escrito con el carácter comodín asterisco "*", y se corresponde con cualquier tipo de elemento al que se le puede aplicar una regla de estilo.
-
-Si el selector universal no es el único componente, el asterisco puede omitirse.
+Si el selector universal no es el único componente, el asterisco puede omitirse. De hecho, normalmente, su uso es innecesario y puede evitarse.
 
 Algunos ejemplos:
 
 ```css
-/* {...}
+	* {...}
 ```
 
 ```css
-/*.estilo {...}
+*.estilo {...}
 ```
 
 ```css
@@ -349,58 +342,54 @@ Selectores:
 
 # 9. Propiedades _CSS_
 
-libros recomendados
+La especificación _CSS 3_ es extensa y está en evolución, por lo que lo mejor para conocer sus principales propiedades de estilo es recurrir a la documentación oficial o valernos de algunos interesantes recursos como:
 
-# 10 Prueba, valida y vuelve a probar
-## 10.1 Validación
-## 10.2 Compatibilidad
+* _Un libro básico_: [Jump Start CSS, de Louis Lazaris](https://www.sitepoint.com/premium/books/jscss1/online/index) - [ePub](https://drive.google.com/file/d/0B7X9FlOwHFlsb01MZ2F5bmo0Y0U/view?usp=sharing)
+* _Libro_: [CSS3 Foundations, de Ian Lunn](http://eu.wiley.com/WileyCDA/WileyTitle/productCd-1118356543.html) - [PDF](https://drive.google.com/file/d/0B7X9FlOwHFlsSi1lNEYtcGlWU00/view?usp=sharing)
+* _Libro_: [CSS3 for Web Designers (Second Edition), de Dan Cederholm](https://abookapart.com/products/css3-for-web-designers)
+* _Libro_: [The Book of CSS3 (2nd Edition), de Peter Gasston](http://www.thebookofcss3.com/) - [PDF](https://drive.google.com/file/d/0B7X9FlOwHFlsZm9IZTd4QWRHNGc/view?usp=sharing)
+* _Libro_: [HTML5 & CSS3 for the Real World, de Alexis Goldstein, Louis Lazaris y Estelle Weyl](http://www.sitepoint.com/store/html5-css3-for-the-real-world/) - [PDF](https://drive.google.com/file/d/0B7X9FlOwHFlsYV84QnFUc0FrVTA/view?usp=sharing)
+
+
+## 10. Prueba, valida y vuelve a probar
+
+### 10.1 Validación
+
+Al igual que _HTML_, las reglas _CSS_ deben cumplir con los requisitos establecidos en el estándar.
+
+Un **código _CSS_ válido** nos asegura un comportamiento más eficiente y previsible en los navegadores que lo interpretan.
+
+Para poder depurar errores en la sintaxis _CSS_, el _W3C_ nos proporciona un útil servicio de validación:
+
+* [**CSS Validation Service**](http://jigsaw.w3.org/css-validator/) 
+
+### 10.2 Compatibilidad (_cross-browser testing_)
+
+Para comprobar el soporte/compatibilidad de alguna característica de _CSS_, y _HTML, en los principales navegadores, existen unas herramientas maravillosas como:
+
+* [Can I use](http://caniuse.com/)
+* [HTML5 Please](http://html5please.com/)
+
+También existen otros servicios que pueden ser de utilidad cuando no se cuenta con la posibilidad de probar en nuestros equipos los documentos web:
+
+* [13 Essential Tools to Check Cross-Browser Compatibility](http://mashable.com/2014/02/26/browser-testing-tools/#5MZ42Eo4dGqw)
 
 # 11. Si quieres seguir aprendiendo...
-## 11.1 Bibliografía básica sobre _CSS3_
-## 11.2 Formación online
 
-
-
-
-***
-
-REV
-
-Animaciones/transformaciones:
-* 3d transforms: http://rupl.github.io/unfold/
-* https://codyhouse.co/course/mastering-css-transitions-transformations-animations/
-
-* http://www.sitepoint.com/12-little-known-css-facts/
-
-* http://mdo.github.io/code-guide/
-* http://cssguidelin.es/
-* http://enjoycss.com/
-* http://adamschwartz.co/magic-of-css/
-* quiz CSS: http://davidshariff.com/quiz/
-* Viejuno: http://css3generator.com/
-* http://www.css3.info/
-
-http://www.thedotpost.com/2015/12/rachel-andrew-the-new-css-layout
-
-* [Flexbox playground (codepen)](http://codepen.io/enxaneta/full/adLPwv/)
-
-***
-
-* libro: [CSS3 for Web Designers (Second Edition), de Dan Cederholm](https://abookapart.com/products/css3-for-web-designers)
-* libro: [Sass for Web Designers, de Dan Cederholm](https://abookapart.com/products/sass-for-web-designers)
-* libro: [HTML5 & CSS3 for the Real World, de Alexis Goldstein, Louis Lazaris y Estelle Weyl](http://www.sitepoint.com/store/html5-css3-for-the-real-world/)
-* libro: [Sass & Compass For Designers, de Ben Frain](http://sassandcompass.com/)
+## 11.1 Formación online
 
 * _Screencast_: [Aprende HTML y CSS esencial, por Juan Andrés Núñez](https://www.youtube.com/playlist?list=PLM-Y_YQmMEqCae2LNXpk7S6zCjiZQ3252)
-
-* _Screencast_: [Introduction to Sass](https://www.youtube.com/watch?v=aTaaohyPtnY)
-
-curso responsive:
-https://www.udacity.com/courses/ud893
-
-Tablas responsive
-http://gergeo.se/RWD-Table-Patterns/
-http://elvery.net/demo/responsive-tables/
+* [Intro to HTML and CSS, en Udacity](https://www.udacity.com/courses/ud304)
+* _Vídeo-tutorial_: [30 Days to Learn HTML & CSS](https://www.youtube.com/playlist?list=PLgGbWId6zgaWZkPFI4Sc9QXDmmOWa1v5F)
+* [Code School](https://www.codeschool.com/) 
+* [Web Design Tutorials by Envato Tuts+](http://webdesign.tutsplus.com/)
+* [Learn to Code Advanced HTML & CSS](http://learn.shayhowe.com/advanced-html-css/)
+* [Codecademy: HTML & CSS](https://www.codecademy.com/learn/web)
+* [SitePoint Premium: HTML & CSS Library](https://www.sitepoint.com/premium/topics/all?q=&limit=12&offset=0&page=1&slugs[]=htmlcss&states[]=available)
+* [Teamtreehouse](https://teamtreehouse.com/) 
+* [Lynda.com](http://www.lynda.com/)  
+* [TheCodePlayer](http://thecodeplayer.com/)
+* [Udemy](https://www.udemy.com/)
 
 ***
 © MMXVI José R. Quevedo y Carlos Hernández
