@@ -45,7 +45,7 @@ Las **Hojas de estilo en cascada** (_CSS: Cascading Style Sheets_) conforman un 
 
 ## 1.1. ¿Y cómo surgió _CSS_? Un poco de historia
 
-Originalmente, _HTML_ no fue pensado para definir la apariencia y ha estado bastante limitado a la hora de aplicarle forma y estilo a sus elementos. Esto es así porque fue concebido para unos usos distintos a los actuales, actualmente mucho más amplios y exigentes.
+Originalmente, _HTML_ no fue pensado para definir la apariencia y durante varios años estuvo muy limitado a la hora de aplicarle forma y estilo a sus elementos. Esto es así porque fue concebido para unos usos distintos a los actuales, actualmente mucho más amplios y exigentes.
 
 _CSS_ no apareció hasta 1996, cinco años después del nacimiento del _WWW_. En un principio, los lenguajes de estilo _HTML_ eran internos, es decir, eran utilizados por el navegador y no estaban disponibles para el autor del documento. Pronto resultó evidente que el control de la presentación debía estar separado de las reglas de interpretación internas del navegador y disponible para el diseñador web. En 1994, [Håkon Wium Lie](https://en.wikipedia.org/wiki/H%C3%A5kon_Wium_Lie) publicó el primer borrador de _Cascading HTML StyleSheets_, las Hojas de estilo en cascada en _HTML_.
 
