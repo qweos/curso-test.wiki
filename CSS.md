@@ -43,21 +43,21 @@ En esta unidad:
 
 Las **Hojas de estilo en cascada** (_CSS: Cascading Style Sheets_) conforman un lenguaje de estilo para definir, de forma bastante precisa, la presentación de los documentos web.
 
-Originalmente, _HTML_ no fue pensado para definir la apariencia y ha estado bastante limitado a la hora de aplicarle forma y estilo a sus elementos. Esto es así porque fue concebido para unos usos distintos a los actuales, actualmente mucho más amplios y exigentes.
-
 ## 1.1. ¿Y cómo surgió _CSS_? Un poco de historia
 
-A diferencia de la maquetación sobre soporte papel, donde el control sobre la forma y aspecto es prácticamente total, antes de la aparición de _CSS_ los diseñadores encontraban grandes dificultades a la hora de controlar el estilo de los documentos web. 
-
-Una práctica habitual en la segunda mitad de los noventa era la utilización de tablas (`<table>`) para controlar la disposición (_layout_) de los elementos. La complejidad de las tablas aumentaba con la del diseño, por lo que el mantenimiento y los tiempos de carga de las páginas se veía seriamente afectado. Otras técnicas se valían de imágenes (_GIF_) transparentes para ajustar los espacios o del uso de diversos elementos _HTML_ simplemente por cómo eran representados por el navegador, en lugar de por su valor semántico. 
-
-Estos “trucos sucios” solían provocar inconsistencias y comportamientos inesperados en los navegadores porque, en definitiva, intentaban forzar la precisión de los diseños en un medio que originariamente no estaba preparado para tal propósito.
+Originalmente, _HTML_ no fue pensado para definir la apariencia y ha estado bastante limitado a la hora de aplicarle forma y estilo a sus elementos. Esto es así porque fue concebido para unos usos distintos a los actuales, actualmente mucho más amplios y exigentes.
 
 _CSS_ no apareció hasta 1996, cinco años después del nacimiento del _WWW_. En un principio, los lenguajes de estilo _HTML_ eran internos, es decir, eran utilizados por el navegador y no estaban disponibles para el autor del documento. Pronto resultó evidente que el control de la presentación debía estar separado de las reglas de interpretación internas del navegador y disponible para el diseñador web. En 1994, [Håkon Wium Lie](https://en.wikipedia.org/wiki/H%C3%A5kon_Wium_Lie) publicó el primer borrador de _Cascading HTML StyleSheets_, las Hojas de estilo en cascada en _HTML_.
 
 Håkon imaginó que el lenguaje de estilo debía combinar las preferencias del autor y del usuario del documento web. Su propuesta se materializaba mediante una “cascada” que seguía múltiples reglas de estilo y un sistema bien definido que determinaba la importancia de cada regla si existía algún conflicto entre ellas. _CSS_ emergió rápidamente como un estándar para el diseño web.
 
-Internet Explorer 3 fue el primer navegador que implementó _CSS_ en agosto de 1996, antes incluso de que _CSS_ fuera una recomendación oficial del _W3C_. Netscape le siguió, y desde entonces, casi todos los navegadores, en mayor o menor medida, han dado soporte a este estándar.
+Internet Explorer 3 fue el primer navegador que implementó parcialmente _CSS_, en agosto de 1996, antes incluso de que _CSS_ fuera una recomendación oficial del _W3C_. Netscape le siguió, y desde entonces, casi todos los navegadores, en mayor o menor medida, han dado soporte a este estándar.
+
+A diferencia de la maquetación sobre soporte papel, donde el control sobre la forma y aspecto es prácticamente total, antes de la aparición de _CSS_ los diseñadores se encontraban con grandes dificultades a la hora de controlar el estilo de los documentos web. 
+
+Hasta que _CSS_ se fue extendiendo, una práctica habitual en la segunda mitad de los noventa era la utilización de tablas (`<table>`) para controlar la disposición (_layout_) de los elementos. La complejidad de las tablas aumentaba con la del diseño, por lo que el mantenimiento y los tiempos de carga de las páginas se veía seriamente afectado. Otras técnicas se valían de imágenes (_GIF_) transparentes para ajustar los espacios o del uso de diversos elementos _HTML_ simplemente por cómo eran representados por el navegador, en lugar de por su valor semántico. 
+
+Estos “trucos sucios” solían provocar inconsistencias y comportamientos inesperados en los navegadores porque, en definitiva, intentaban forzar la precisión de los diseños en un medio que originariamente no estaba preparado para tal propósito.
 
 ## 1.2. ¿Por qué usar CSS? Separar estructura y presentación: todo son ventajas
 
