@@ -31,15 +31,13 @@ En esta unidad:
 	* 5.9 Pseudo-clases
 	* 5.10 Pseudo-elementos
 	* 5.11 Agrupación de selectores
-	* 5.12 Más selectores: una visión completa
+	* 5.12 Más selectores
 * 6. Bola extra: Prefijos propietarios (_Vendor-prefixes_)
 * 7. Propiedades _CSS_
 * 8. Prueba, valida y vuelve a probar
 	* 8.1 Validación
 	* 8.2 Compatibilidad (_cross-browser testing_)
-* 9. Si quieres seguir aprendiendo...
-	* 9.1 Formación online
-
+* 9. Si quieres seguir aprendiendo…
 
 # 1. _CSS_ (_Cascading Style Sheets_)
 
@@ -268,7 +266,7 @@ El modelo de caja (_Box model_) es una herramienta visual de presentación que p
 
 ![Box Model CSS visto en perspectiva](http://qweos.net/docs/cursos/frontend_2016/3d-box-model.png)
 
-_(CC)[Jon Hicks](http://www.hicksdesign.co.uk/boxmodel/)_
+_(CC) [Jon Hicks](http://www.hicksdesign.co.uk/boxmodel/)_
 
 #### Algunos detalles importantes
 
@@ -319,8 +317,6 @@ Los comentarios _CSS_ comienzan con la etiqueta `/*` y se cierran con esta otra 
 
 # 5. Selectores
 
-REV
-
 ## 5.1 Selector universal
 
 Existe un selector universal, escrito con el carácter comodín asterisco `*`, y se corresponde con **cualquier tipo de elemento** al que se le puede aplicar una regla de estilo.
@@ -341,66 +337,268 @@ Algunos ejemplos:
 .estilo * {...}
 ```
 
-REV
-
 ## 5.2 Selectores de etiquetas
 
-Aplican estilo sobre elementos HTML
+También denominados selectores de tipo, se corresponden con el nombre de un elemento en el lenguaje estructural del documento, es decir, aplican estilo sobre los elementos _HTML_ existentes.
 
-REV
+Supongamos este _HTML_:
+
+```html
+<section>
+	<h1>...</h1>
+	<p>...</p>
+</section>
+```
+
+Y estas reglas de estilo:
+
+```css
+h1 {...}
+```
+
+Solo a los elementos `<h1>` del documento _HTML_ se le aplicarán los estilos que se definan en _CSS_.
+
 
 ## 5.3 Selectores de clase
 
-REV
+Es una forma especial de selector que puede asociarse a cualquier elemento _HTML_.
+
+Supongamos este _HTML_:
+
+```html
+<section>
+  <h1 class="estilo">...</h1>
+  <p class="estilo">...</p>
+</section>
+```
+
+Y estas reglas de estilo:
+
+```css
+.estilo {...}
+```
+
+Solo a los elementos con la clase `.estilo` del documento _HTML_ estarán afectados por los estilos que se definan en _CSS_.
 
 ## 5.4 Selectores de clase múltiples
 
-REV
+Una forma avanzada de aplicar el caso anterior.
+
+_HTML_:
+
+```html
+<section>
+  <h1 class="graficos">...</h1>
+  <p class="graficos vectoriales">...</p>
+</section>
+```
+
+_CSS_:
+
+```css
+.graficos {...}
+.graficos.vectoriales {...}
+```
 
 ## 5.5 Selectores de ID
 
-REV
+Es una forma especial de selector que puede asociarse a cualquier elemento _HTML_, pero a diferencia de `class`, `id` tiene un **valor único** que no puede repetirse.
+
+_HTML_:
+
+```html
+<div>
+  <h1 id="estilo">...</h1>
+  <p class="estilo">...</p>
+</div>
+```
+
+_CSS_:
+
+```css
+#estilo {...}
+```
+
+En el ejemplo anterior, la regla de estilo solo se aplicará al elemento `<h1>` y ningún otro elemento del documento _HTML_ puede tener otro `id` con el valor `estilo`.
 
 ## 5.6 Selectores descendientes
 
-REV
+Únicamente se aplicarán los estilos a los elementos que se encuentren dentro del contexto definido.
+
+_HTML_:
+
+```html
+<h2>...</h2>
+<article>
+  <h2>Este encabezado está afectado</h2>
+  <div>
+    <h2>Este encabezado también</h2>
+  </div>
+</article>
+```
+
+_CSS_:
+
+```css
+article h2 {...}
+```
+
+La regla de estilo anterior solo se aplicará a los elementos `<h2>` que se encuentren dentro de un `<article>`.
 
 ## 5.7 Selectores hermanos adyacentes
 
-REV
+Únicamente se aplicarán los estilos cuando los elementos tienen el mismo padre (son hermanos) y, además, uno está inmediatamente a continuación del otro (adyacente).
+
+_HTML_:
+
+```html
+<p>...</p>
+<section>
+  <p>...</p>
+  <h2>...</h2>
+  <p>Párrafo seleccionado</p>
+  <div>
+    <p>...</p>
+  </div>
+  <p>...</p>
+</section>
+```
+
+_CSS_:
+
+```css
+h2 + p {...}
+```
 
 ## 5.8 Selectores de atributo
 
-REV
+Es posible aplicar reglas de estilo dependiendo de los atributos o sus valores. Algunos ejemplos básicos:
+
+_CSS_:
+
+* Con un **atributo** determinado.
+
+```css
+img[alt] {...}
+```
+
+* Con un atributo con un **valor exacto**.
+
+```css
+img[alt="casa"] {...}
+```
+
+* Con un atributo que **contiene** un valor.
+
+```css
+a[href*="login"] {...}
+```
+
+* Con un atributo que **comienza** con un valor.
+
+```css
+a[href^="http"] {...}
+```
+
+* Con un atributo que **termina** con un valor
+
+```css
+a[href$=".pdf"] {...}
+```
 
 ## 5.9 Pseudo-clases
 
-REV
+Similares a los selectores de clase `class`, pero hacen referencia al estado, posición o estructura de un elemento. Algunas pseudo-clases básicas:
+
+_CSS_:
+
+* Pseudo-clases de enlaces.
+
+```css
+a:link {...}
+a:visited {...}
+```
+
+* Pseudo-clases de estado.
+
+```css
+:hover {...}
+:active {...}
+:focus {...}
+```
+
+* Pseudo-clases de posición.
+
+```css
+:first-child {...}
+:last-child {...}
+```
 
 ## 5.10 Pseudo-elementos
 
-REV
+Permiten aplicar estilos a elementos dinámicos que en realidad no existen en el documento _HTML_ como tales.
+
+_CSS_:
+
+```css
+:first-letter {...}
+:first-line {...}
+:before {...}
+:after {...}
+```
+
+Más: 
+
+* [Learning To Use The :before And :after Pseudo-Elements In CSS](https://www.smashingmagazine.com/2011/07/learning-to-use-the-before-and-after-pseudo-elements-in-css/)
 
 ## 5.11 Agrupación de selectores
 
-REV
+Si separamos los selectores con coma, logramos aplicar estilos comunes en una única declaración, optimizando el código, su mantenimiento y los tiempos de carga.
 
-## 5.12 Más selectores: una visión completas
+_HTML_:
 
-REV
+```html
+<h1>...</h1>
+<h2>...</h2>
+<h3>...</h3>
+```
 
-Selectores:
-* Selectores pro: https://www.sitepoint.com/premium/courses/css-selectors-targeting-html-like-a-pro-2876
-* http://learn.shayhowe.com/advanced-html-css/complex-selectors/
-* Selectores interactivo: http://benhowdle.im/cssselectors/
+Supongamos estas reglas _CSS_:
 
-REV
+```css
+h1 { color: red; }
+h2 { color: red; }
+h3 { color: red; }
+```
+
+Son equivalentes a:
+
+```css
+h1, h2, h3 { color: red; }
+```
+
+
+## 5.12 Más selectores
+
+Las posibilidades que nos ofrecen los selectores son muy potentes, a continuación una una visión más completa:
+
+
+* [Complex Selectors](http://learn.shayhowe.com/advanced-html-css/complex-selectors/)
+* [The 30 CSS Selectors You Must Memorize](http://code.tutsplus.com/tutorials/the-30-css-selectors-you-must-memorize--net-16048)
+* [CSS Tricks Almanac - Selectors](https://css-tricks.com/almanac/selectors/)
+* _Para jugar un poco: [Learn CSS Selectors interactively](http://benhowdle.im/cssselectors/)
+* _El estándar_: [W3C - Selectors Level 3](https://www.w3.org/TR/css3-selectors/)
+* _Working draft_: [W3C - Selectors Level 4](https://www.w3.org/TR/selectors4/)
 
 # 6. Bola extra: Prefijos propietarios (_Vendor-prefixes_)
 
 ![Ejemplo de prefijos propietarios en los principales navegadores](http://qweos.net/docs/cursos/frontend_2016/vendor_prefixes.png)
 
-_Vendor-prefixes_. Permiten aplicar, de forma experimental, parte de las especificaciones _CSS_ que aún están siendo desarrolladas. 
+Los prefijos propietarios o _Vendor-prefixes_ permiten aplicar parte de las especificaciones _CSS_ que aún están siendo desarrolladas y aún no forman parte de la especificación o estándar final.
+
+Estos prefijos, como `-webkit-`, `-moz-`, `-o-` o `-ms-`, se anteponen al nombre de la propiedad de estilo para que el navegador correspondiente reconozca esa característica.
+
+Como herramienta que nos permite probar propiedades y valores de estilo de forma experimental, debe ser usado con suma precaución.
 
 Más:
 
@@ -408,7 +606,7 @@ Más:
 
 # 7. Propiedades _CSS_
 
-La especificación _CSS 3_ es extensa y está en evolución, por lo que lo mejor para conocer sus principales propiedades de estilo es recurrir a la documentación oficial o valernos de algunos interesantes recursos como:
+La especificación _CSS 3_ es extensa y está en evolución, por lo que lo mejor para conocer sus principales propiedades de estilo es recurrir a la documentación oficial o valernos de algunos recursos como:
 
 * _Un libro básico_: [Jump Start CSS, de Louis Lazaris](https://www.sitepoint.com/premium/books/jscss1/online/index) - ([ePub](https://drive.google.com/file/d/0B7X9FlOwHFlsb01MZ2F5bmo0Y0U/view?usp=sharing))
 * _Libro_: [CSS3 Foundations, de Ian Lunn](http://eu.wiley.com/WileyCDA/WileyTitle/productCd-1118356543.html) - ([PDF](https://drive.google.com/file/d/0B7X9FlOwHFlsSi1lNEYtcGlWU00/view?usp=sharing))
@@ -440,9 +638,7 @@ También existen otros servicios que pueden ser de utilidad cuando no se cuenta 
 
 * [13 Essential Tools to Check Cross-Browser Compatibility](http://mashable.com/2014/02/26/browser-testing-tools/#5MZ42Eo4dGqw)
 
-# 9. Si quieres seguir aprendiendo...
-
-## 9.1 Formación online
+# 9. Si quieres seguir aprendiendo…
 
 * _Screencast_: [Aprende HTML y CSS esencial, por Juan Andrés Núñez](https://www.youtube.com/playlist?list=PLM-Y_YQmMEqCae2LNXpk7S6zCjiZQ3252)
 * [Intro to HTML and CSS, en Udacity](https://www.udacity.com/courses/ud304)
